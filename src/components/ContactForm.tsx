@@ -6,6 +6,7 @@ import { sendContactMessage } from "@/app/actions/contact";
 import type { Content } from "@/content/types";
 import type { ContactState, FieldName } from "@/lib/contact";
 import type { Lang } from "@/lib/site";
+import { Stamp } from "./Stamp";
 
 type Props = { lang: Lang; copy: Content["contact"]["form"]; privacyHref: string };
 
@@ -28,9 +29,10 @@ export function ContactForm({ lang, copy, privacyHref }: Props) {
 
   if (state.status === "success") {
     return (
-      <div className="card form-success" role="status" tabIndex={-1} ref={successRef}>
-        <h2 className="success-title">{copy.successTitle}</h2>
+      <div className="sheet form-success" role="status" tabIndex={-1} ref={successRef}>
+        <h2>{copy.successTitle}</h2>
         <p>{copy.successText}</p>
+        <Stamp>{copy.successStamp}</Stamp>
       </div>
     );
   }
@@ -40,6 +42,7 @@ export function ContactForm({ lang, copy, privacyHref }: Props) {
 
   const fieldProps = (name: FieldName) => ({
     id: name,
+    className: "input",
     name,
     defaultValue: values?.[name] ?? "",
     "aria-invalid": errors?.[name] ? true : undefined,
@@ -50,26 +53,26 @@ export function ContactForm({ lang, copy, privacyHref }: Props) {
 
   // noValidate: messages come from the server, in the language of the page.
   return (
-    <form className="form" action={action} noValidate ref={formRef}>
+    <form className="sheet form" action={action} noValidate ref={formRef}>
       <div className="field">
-        <label htmlFor="name">{copy.name}</label>
+        <label className="label" htmlFor="name">{copy.name}</label>
         <input type="text" autoComplete="name" required {...fieldProps("name")} />
         {fieldError("name")}
       </div>
       <div className="field">
-        <label htmlFor="email">{copy.email}</label>
+        <label className="label" htmlFor="email">{copy.email}</label>
         <input type="email" autoComplete="email" required {...fieldProps("email")} />
         {fieldError("email")}
       </div>
       <div className="field">
-        <label htmlFor="organization">
+        <label className="label" htmlFor="organization">
           {copy.organization} <span className="optional">{copy.optional}</span>
         </label>
         <input type="text" autoComplete="organization" {...fieldProps("organization")} />
         {fieldError("organization")}
       </div>
       <div className="field">
-        <label htmlFor="message">{copy.message}</label>
+        <label className="label" htmlFor="message">{copy.message}</label>
         <textarea required {...fieldProps("message")} />
         {fieldError("message")}
       </div>

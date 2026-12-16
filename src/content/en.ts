@@ -22,50 +22,49 @@ export const en: Content = {
   nav: {
     label: "Main navigation",
     control: "Control",
-    integrations: "Integrations",
+    tools: "Tools",
     solutions: "Solutions",
     about: "About",
     contact: "Contact",
     privacy: "Privacy",
     footerLabel: "Footer",
+    menu: "Menu",
     switchLabel: "Français",
   },
   home: {
     hero: {
-      titleStart: "Create your",
-      titleAccent: "own AI agent",
+      title: "Create your own AI agent",
       intro: "Simplify your team’s repetitive tasks.",
-      tasksLabel: "Example tasks",
-      tasks: [
-        "Print documents",
-        "Fill out forms",
-        "Send template emails",
-        "Rename and number files",
-      ],
       cta: "Let’s talk about your project",
-      more: "Discover the agent",
     },
-    how: {
-      title: "An agent that fits the way you work",
-      cards: [
-        {
-          title: "Your way of working",
-          text: "The agent takes on certain steps in your processes. Your team keeps its tools and habits.",
-        },
-        {
-          title: "Access you choose",
-          text: "You decide which folders and tools the agent can access, and which actions it can take.",
-        },
-        {
-          title: "Light on resources",
-          text: "The agent uses few resources, so you can keep working while it carries out its tasks.",
-        },
-      ],
+    example: {
+      label: "Example",
+      to: "To",
+      toValue: "Camille Roy",
+      subject: "Subject",
+      subjectValue: "Form to return",
+      message: "Message",
+      messageValue:
+        "Hello Camille,\n\nWe still need your signed form to complete your file. Could you please return it by Friday?\n\nThank you, and have a good day.",
+      status: {
+        prepared: "Prepared by the agent",
+        editing: "Under review",
+        approved: "Approved",
+      },
+      note: {
+        prepared: "The agent is waiting for your approval.",
+        editing: "Edit the message, then approve it.",
+        approved: "Example complete. No email was sent.",
+      },
+      approve: "Approve",
+      edit: "Edit",
+      cancel: "Cancel",
+      restart: "Start over",
     },
     control: {
       title: "Stay in control of your agent",
       intro: "The agent checks with you when in doubt and waits for your go-ahead at the steps you choose.",
-      steps: [
+      parts: [
         {
           title: "Preparation",
           text: "The agent prepares a template email or fills out a web form.",
@@ -74,23 +73,47 @@ export const en: Content = {
           title: "Review",
           text: "Your team checks the information and makes any corrections needed.",
         },
+        {
+          title: "Approval",
+          text: "An authorized person approves the action before the email is sent or the form is submitted.",
+        },
       ],
-      approval: {
-        title: "Approval",
-        text: "An authorized person approves the action before the email is sent or the form is submitted.",
-      },
     },
-    integrations: {
-      title: "Integration with your everyday tools",
+    fit: {
+      title: "An agent that fits the way you work",
+      rows: [
+        {
+          title: "Your habits",
+          text: "The agent takes on certain steps in your processes. Your team keeps its tools and habits.",
+        },
+        {
+          title: "Your access rules",
+          text: "You decide which folders and tools the agent can access, and which actions it can take.",
+        },
+        {
+          title: "Your resources",
+          text: "The agent uses few resources, so you can keep working while it carries out its tasks.",
+        },
+      ],
+      toolsTitle: "Your tools",
       tools: ["Outlook", "Microsoft Word", "Microsoft Excel", "PaperCut"],
+    },
+    tasks: {
+      title: "Tasks to hand over",
+      items: [
+        "Print documents",
+        "Fill out forms",
+        "Send template emails",
+        "Rename and number files",
+      ],
     },
     data: {
       title: "Your data",
       text: "We do not collect your personal information to train AI models.",
     },
     solutions: {
-      title: "Other solutions developed by our team",
-      cards: [
+      title: "Other solutions from our team",
+      rows: [
         {
           title: "One-click batch printing",
           text: "Select a folder and print multiple files in a single operation.",
@@ -152,6 +175,7 @@ export const en: Content = {
       noteLink: "Privacy policy",
       submit: "Send",
       sending: "Sending…",
+      successStamp: "Sent",
       successTitle: "Message sent",
       successText: "Thank you for writing. We will reply to the address you provided.",
       errors: {
@@ -166,6 +190,7 @@ export const en: Content = {
   },
   privacy: {
     title: "Privacy policy",
+    toc: "On this page",
     updated: "Last updated: [TO COMPLETE: date]",
     sections: [
       {

@@ -3,35 +3,49 @@ import type { PageKey } from "@/lib/routes";
 export type TextBlock = { title: string; text: string };
 export type TextSection = { title: string; paragraphs: string[] };
 
+export type ExampleState = "prepared" | "editing" | "approved";
+
 export type Content = {
   meta: Record<PageKey, { title: string; description: string }>;
   nav: {
     label: string;
     control: string;
-    integrations: string;
+    tools: string;
     solutions: string;
     about: string;
     contact: string;
     privacy: string;
     footerLabel: string;
+    menu: string;
     /** Written in the language it switches to. */
     switchLabel: string;
   };
   home: {
-    hero: {
-      titleStart: string;
-      titleAccent: string;
-      intro: string;
-      tasksLabel: string;
-      tasks: string[];
-      cta: string;
-      more: string;
+    hero: { title: string; intro: string; cta: string };
+    example: {
+      label: string;
+      to: string;
+      toValue: string;
+      subject: string;
+      subjectValue: string;
+      message: string;
+      messageValue: string;
+      status: Record<ExampleState, string>;
+      note: Record<ExampleState, string>;
+      approve: string;
+      edit: string;
+      cancel: string;
+      restart: string;
     };
-    how: { title: string; cards: TextBlock[] };
-    control: { title: string; intro: string; steps: TextBlock[]; approval: TextBlock };
-    integrations: { title: string; tools: string[] };
+    control: {
+      title: string;
+      intro: string;
+      parts: [preparation: TextBlock, review: TextBlock, approval: TextBlock];
+    };
+    fit: { title: string; rows: TextBlock[]; toolsTitle: string; tools: string[] };
+    tasks: { title: string; items: string[] };
     data: { title: string; text: string };
-    solutions: { title: string; cards: TextBlock[] };
+    solutions: { title: string; rows: TextBlock[] };
     contact: { title: string; text: string; cta: string };
   };
   about: { title: string; intro: string; sections: TextSection[]; cta: string };
@@ -49,6 +63,7 @@ export type Content = {
       noteLink: string;
       submit: string;
       sending: string;
+      successStamp: string;
       successTitle: string;
       successText: string;
       errors: {
@@ -61,6 +76,6 @@ export type Content = {
       };
     };
   };
-  privacy: { title: string; updated: string; sections: TextSection[] };
+  privacy: { title: string; toc: string; updated: string; sections: TextSection[] };
   notFound: { title: string; text: string; cta: string };
 };

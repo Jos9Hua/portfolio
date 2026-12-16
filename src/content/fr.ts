@@ -22,50 +22,49 @@ export const fr: Content = {
   nav: {
     label: "Navigation principale",
     control: "Contrôle",
-    integrations: "Intégrations",
+    tools: "Outils",
     solutions: "Solutions",
     about: "À propos",
     contact: "Contact",
     privacy: "Confidentialité",
     footerLabel: "Pied de page",
+    menu: "Menu",
     switchLabel: "English",
   },
   home: {
     hero: {
-      titleStart: "Créez votre",
-      titleAccent: "propre agent IA",
+      title: "Créez votre propre agent IA",
       intro: "Simplifiez les tâches répétitives dans votre équipe.",
-      tasksLabel: "Exemples de tâches",
-      tasks: [
-        "Imprimer des documents",
-        "Remplir des formulaires",
-        "Envoyer des courriels types",
-        "Renommer et numéroter des fichiers",
-      ],
       cta: "Parlons de votre projet",
-      more: "Découvrir l’agent",
     },
-    how: {
-      title: "Un agent adapté à votre façon de travailler",
-      cards: [
-        {
-          title: "Vos habitudes de travail",
-          text: "L’agent prend en charge certaines étapes de vos processus. Votre équipe garde ses outils et ses habitudes.",
-        },
-        {
-          title: "Des accès que vous choisissez",
-          text: "Vous décidez des dossiers et des outils auxquels l’agent peut accéder, ainsi que des actions qu’il peut effectuer.",
-        },
-        {
-          title: "Un fonctionnement léger",
-          text: "L’agent mobilise peu de ressources pour vous laisser travailler pendant qu’il exécute ses tâches.",
-        },
-      ],
+    example: {
+      label: "Exemple",
+      to: "À",
+      toValue: "Camille Roy",
+      subject: "Objet",
+      subjectValue: "Formulaire à retourner",
+      message: "Message",
+      messageValue:
+        "Bonjour Camille,\n\nIl nous manque votre formulaire signé pour compléter votre dossier. Pourriez-vous nous le retourner d’ici vendredi?\n\nMerci et bonne journée.",
+      status: {
+        prepared: "Préparé par l’agent",
+        editing: "En révision",
+        approved: "Approuvé",
+      },
+      note: {
+        prepared: "L’agent attend votre approbation.",
+        editing: "Modifiez le message, puis approuvez-le.",
+        approved: "Exemple terminé. Aucun courriel n’a été envoyé.",
+      },
+      approve: "Approuver",
+      edit: "Modifier",
+      cancel: "Annuler",
+      restart: "Recommencer",
     },
     control: {
       title: "Gardez la main sur votre agent",
       intro: "L’agent vous consulte en cas de doute et attend votre feu vert aux étapes que vous choisissez.",
-      steps: [
+      parts: [
         {
           title: "Préparation",
           text: "L’agent prépare un courriel type ou remplit un formulaire Web.",
@@ -74,23 +73,47 @@ export const fr: Content = {
           title: "Révision",
           text: "Votre équipe vérifie les renseignements et apporte les corrections nécessaires.",
         },
+        {
+          title: "Approbation",
+          text: "Une personne autorisée valide l’action avant l’envoi du courriel ou la soumission du formulaire.",
+        },
       ],
-      approval: {
-        title: "Approbation",
-        text: "Une personne autorisée valide l’action avant l’envoi du courriel ou la soumission du formulaire.",
-      },
     },
-    integrations: {
-      title: "L’intégration avec vos outils au quotidien",
+    fit: {
+      title: "Un agent adapté à votre façon de travailler",
+      rows: [
+        {
+          title: "Vos habitudes",
+          text: "L’agent prend en charge certaines étapes de vos processus. Votre équipe garde ses outils et ses habitudes.",
+        },
+        {
+          title: "Vos accès",
+          text: "Vous décidez des dossiers et des outils auxquels l’agent peut accéder, ainsi que des actions qu’il peut effectuer.",
+        },
+        {
+          title: "Vos ressources",
+          text: "L’agent mobilise peu de ressources pour vous laisser travailler pendant qu’il exécute ses tâches.",
+        },
+      ],
+      toolsTitle: "Vos outils",
       tools: ["Outlook", "Microsoft Word", "Microsoft Excel", "PaperCut"],
+    },
+    tasks: {
+      title: "Des tâches à lui confier",
+      items: [
+        "Imprimer des documents",
+        "Remplir des formulaires",
+        "Envoyer des courriels types",
+        "Renommer et numéroter des fichiers",
+      ],
     },
     data: {
       title: "Vos données",
       text: "Nous ne collectons pas vos renseignements personnels pour entraîner les modèles d’IA.",
     },
     solutions: {
-      title: "D’autres solutions développées par notre équipe",
-      cards: [
+      title: "D’autres solutions de notre équipe",
+      rows: [
         {
           title: "Impression par lots en un clic",
           text: "Sélectionnez un dossier et imprimez plusieurs fichiers en une seule opération.",
@@ -131,8 +154,8 @@ export const fr: Content = {
       {
         title: "Notre équipe",
         paragraphs: [
-          "[À COMPLÉTER : membres de l’équipe, rôles et expérience]",
-          "[À COMPLÉTER : année de fondation, parcours et lieu d’activité]",
+          "[À COMPLÉTER : membres de l’équipe, rôles et expérience]",
+          "[À COMPLÉTER : année de fondation, parcours et lieu d’activité]",
         ],
       },
     ],
@@ -152,13 +175,14 @@ export const fr: Content = {
       noteLink: "Politique de confidentialité",
       submit: "Envoyer",
       sending: "Envoi en cours…",
+      successStamp: "Envoyé",
       successTitle: "Message envoyé",
       successText: "Merci de nous avoir écrit. Nous vous répondrons à l’adresse que vous avez indiquée.",
       errors: {
         nameRequired: "Indiquez votre nom.",
         emailInvalid: "Indiquez une adresse courriel valide, par exemple nom@domaine.ca.",
         messageRequired: "Écrivez votre message.",
-        tooLong: "Ce texte est trop long. Maximum de caractères :",
+        tooLong: "Ce texte est trop long. Maximum de caractères :",
         check: "Corrigez les champs indiqués, puis réessayez.",
         sendFailed: "Votre message n’a pas pu être envoyé. Réessayez dans quelques minutes.",
       },
@@ -166,13 +190,14 @@ export const fr: Content = {
   },
   privacy: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : [À COMPLÉTER : date]",
+    toc: "Sur cette page",
+    updated: "Dernière mise à jour : [À COMPLÉTER : date]",
     sections: [
       {
         title: "Qui est responsable de vos renseignements",
         paragraphs: [
-          "Ce site est exploité par [À COMPLÉTER : nom légal et adresse].",
-          "Responsable de la protection des renseignements personnels : [À COMPLÉTER : nom ou titre, et coordonnées].",
+          "Ce site est exploité par [À COMPLÉTER : nom légal et adresse].",
+          "Responsable de la protection des renseignements personnels : [À COMPLÉTER : nom ou titre, et coordonnées].",
         ],
       },
       {
@@ -194,12 +219,12 @@ export const fr: Content = {
         title: "Nos fournisseurs",
         paragraphs: [
           "Vercel héberge ce site et Resend achemine les messages du formulaire. Vos renseignements peuvent donc être traités à l’extérieur du Québec, notamment aux États-Unis.",
-          "Boîte de réception des messages : [À COMPLÉTER : fournisseur de courriel].",
+          "Boîte de réception des messages : [À COMPLÉTER : fournisseur de courriel].",
         ],
       },
       {
         title: "Durée de conservation",
-        paragraphs: ["Nous conservons vos messages pendant [À COMPLÉTER : durée], puis nous les supprimons."],
+        paragraphs: ["Nous conservons vos messages pendant [À COMPLÉTER : durée], puis nous les supprimons."],
       },
       {
         title: "Vos droits",

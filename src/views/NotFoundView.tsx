@@ -6,10 +6,10 @@ import type { Lang } from "@/lib/site";
 export function NotFoundView({ lang }: { lang: Lang }) {
   const { title, text, cta } = getContent(lang).notFound;
   return (
-    <section>
+    <section className="section page-head">
       <div className="wrap">
-        <h1 className="page-title">{title}</h1>
-        <p className="intro">{text}</p>
+        <h1>{title}</h1>
+        <p className="lead">{text}</p>
         <Link className="button" href={routes.home[lang]}>{cta}</Link>
       </div>
     </section>

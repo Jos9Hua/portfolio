@@ -7,10 +7,10 @@ import type { Lang } from "@/lib/site";
 export function AboutView({ lang }: { lang: Lang }) {
   const { title, intro, sections, cta } = getContent(lang).about;
   return (
-    <section>
+    <section className="section page-head">
       <div className="wrap">
-        <h1 className="page-title">{title}</h1>
-        <p className="intro">{intro}</p>
+        <h1>{title}</h1>
+        <p className="lead">{intro}</p>
         <Prose sections={sections} />
         <Link className="button" href={routes.contact[lang]}>{cta}</Link>
       </div>
