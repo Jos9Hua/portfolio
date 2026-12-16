@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un agent IA adapté à vos outils et à vos processus de travail.">
+  <title>Agent IA — Automatisez vos tâches répétitives</title>
+  <style>
+    :root {
+      --white: #fff;
+      --gray: #f3f4f5;
+      --ink: #181818;
+      --muted: #50576a;
+      --line: #e1e3e6;
+      --copper: #BF3E24;
+      --hero-accent: #EB613D;
+      --copper-hover: #A6311C;
+      --copper-light: #FFF0E9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--copper); outline-offset: 5px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); background: var(--white); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--copper); }
+    .brand { font-size: 1.25rem; font-weight: 750; letter-spacing: -.05em; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: .92rem; }
+    main > section { padding-block: clamp(64px, 10vw, 132px); background: var(--white); }
+    main > section:nth-of-type(even) { background: var(--gray); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; }
+    h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -.075em; max-width: 12ch; }
+    h2 { font-size: clamp(2.25rem, 5vw, 4.15rem); letter-spacing: -.065em; max-width: 19ch; }
+    h3 { font-size: 1.24rem; letter-spacing: -.025em; }
+    p { color: var(--muted); max-width: 61ch; }
+    h1 + p, h2 + p, h3 + p { margin-top: 14px; }
+    .intro { font-size: clamp(1.1rem, 2vw, 1.36rem); }
+    .button { display: inline-flex; min-height: 48px; align-items: center; margin-top: 26px; padding: 10px 20px; border-radius: 9px; background: var(--copper); color: var(--white); font-weight: 650; text-decoration: none; }
+    .button:hover { background: var(--copper-hover); }
+    .hero {
+      min-height: min(760px, calc(100svh - 68px));
+      display: grid;
+      align-items: center;
+      text-align: center;
+      padding-block: clamp(56px, 9vw, 108px);
+    }
+    .hero-mark {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto clamp(25px, 5vw, 44px);
+      border-radius: 22px;
+      background: var(--copper-light);
+    }
+    .hero-mark::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      border: 5px solid var(--copper);
+      border-radius: 6px;
+      transform: rotate(45deg);
+      box-shadow: 5px -5px 0 -2px var(--copper-light), 7px -7px var(--copper);
+    }
+    .hero h1 {
+      max-width: 15ch;
+      margin-inline: auto;
+      font-size: clamp(2.65rem, 7.8vw, 6.25rem);
+      text-wrap: balance;
+    }
+    .hero h1 span { color: var(--hero-accent); }
+    .hero p { margin: 22px auto 0; }
+    .hero-tasks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 24px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-tasks li {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--gray);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .hero .button { border-radius: 999px; padding-inline: 25px; }
+    .hero-more {
+      display: table;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .hero-more:hover { color: var(--copper); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
+    .card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .steps { list-style: none; padding: 0; margin-bottom: 0; }
+    .approval { background: var(--copper-light); border-color: var(--copper-light); }
+    .approval h3 { color: var(--copper); }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; list-style: none; }
+    .tools li { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 10px 18px; font-weight: 650; }
+    .contact { text-align: center; }
+    .contact h2, .contact p { margin-inline: auto; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 32px); }
+      h1 { font-size: 2.65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navigation principale">
+      <a class="brand" href="#agent">Agent IA</a>
+      <div class="nav-links">
+        <a href="#controle">Contrôle</a>
+        <a href="#integrations">Intégrations</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <!-- Le fond alterne automatiquement entre blanc et gris sur chaque section. -->
+    <section class="hero" id="agent" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-mark" aria-hidden="true"></div>
+        <h1 id="hero-title">Créez votre <span>propre agent IA</span></h1>
+        <p class="intro">Simplifiez les tâches répétitives dans votre équipe.</p>
+        <ul class="hero-tasks" aria-label="Exemples de tâches">
+          <li>Imprimer des documents</li>
+          <li>Remplir des formulaires</li>
+          <li>Envoyer des courriels types</li>
+          <li>Renommer et numéroter des fichiers</li>
+        </ul>
+        <a class="button" href="#contact">Parlons de votre projet</a>
+        <a class="hero-more" href="#fonctionnement">Découvrir l’agent <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="fonctionnement">
+      <div class="wrap">
+        <h2>Un agent adapté à votre façon de travailler</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Vos habitudes de travail</h3>
+            <p>L’agent prend en charge certaines étapes de vos processus. Votre équipe garde ses outils et ses habitudes.</p>
+          </article>
+          <article class="card">
+            <h3>Des accès que vous choisissez</h3>
+            <p>Vous décidez des dossiers et des outils auxquels l’agent peut accéder, ainsi que des actions qu’il peut effectuer.</p>
+          </article>
+          <article class="card">
+            <h3>Un fonctionnement léger</h3>
+            <p>L’agent mobilise peu de ressources pour vous laisser travailler pendant qu’il exécute ses tâches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="controle">
+      <div class="wrap">
+        <h2>Gardez la main sur votre agent</h2>
+        <p>L’agent vous consulte en cas de doute et attend votre feu vert aux étapes que vous choisissez.</p>
+        <ol class="grid steps">
+          <li class="card">
+            <h3>Préparation</h3>
+            <p>L’agent prépare un courriel type ou remplit un formulaire Web.</p>
+          </li>
+          <li class="card">
+            <h3>Révision</h3>
+            <p>Votre équipe vérifie les renseignements et apporte les corrections nécessaires.</p>
+          </li>
+          <li class="card approval">
+            <h3>Approbation</h3>
+            <p>Une personne autorisée valide l’action avant l’envoi du courriel ou la soumission du formulaire.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <div class="wrap">
+        <h2>L’intégration avec vos outils au quotidien</h2>
+        <ul class="tools">
+          <li>Outlook</li>
+          <li>Microsoft Word</li>
+          <li>Microsoft Excel</li>
+          <li>PaperCut</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="donnees">
+      <div class="wrap">
+        <h2>Vos données</h2>
+        <p class="intro">Nous ne collectons pas vos renseignements personnels pour entraîner les modèles d’IA.</p>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="wrap">
+        <h2>D’autres solutions développées par notre équipe</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Impression par lots en un clic</h3>
+            <p>Sélectionnez un dossier et imprimez plusieurs fichiers en une seule opération.</p>
+          </article>
+          <article class="card">
+            <h3>Applications sur mesure</h3>
+            <p>Des applications conçues par notre équipe pour répondre à un besoin précis de votre organisation.</p>
+          </article>
+          <article class="card">
+            <h3>Vision par ordinateur</h3>
+            <p>Des solutions qui repèrent et extraient des informations à partir d’images.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <h2>Parlons de votre projet</h2>
+        <p>Décrivez-nous le processus que vous souhaitez automatiser.</p>
+        <!-- Remplacez contact@example.com par votre adresse professionnelle. -->
+        <a class="button" href="mailto:contact@example.com">Nous écrire</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
