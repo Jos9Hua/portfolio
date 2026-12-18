@@ -94,9 +94,24 @@ a { color: inherit; text-underline-offset: .22em; }
 .hero .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
 .hero .lead { margin-top: 22px; }
 .hero .button-main { margin-top: 32px; }
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.rotating-words { display: grid; }
+.rotating-words > span { grid-area: 1 / 1; }
+.rotating-words > [data-active="false"] { visibility: hidden; }
+.hero-visual { aspect-ratio: 4 / 3; }
+.hero-visual svg { display: block; width: 100%; height: 100%; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Control: one form in three parts */
 .control .lead { margin-top: 18px; }
+.control-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
 .parts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
 .parts li { position: relative; padding: 28px 28px 40px; border: 1px solid var(--ink); }
 .parts li + li { border-left: 0; }
@@ -196,11 +211,13 @@ textarea.input { min-height: 168px; resize: vertical; }
 .trap { position: absolute; left: -9999px; }
 
 @media (max-width: 860px) {
-  .hero .wrap, .split, .contact-page .split, .prose-block { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .control-intro, .split, .contact-page .split, .prose-block { grid-template-columns: minmax(0, 1fr); }
   .parts { grid-template-columns: 1fr; margin-top: 32px; }
   .parts li { padding: 22px 22px 28px; }
   .parts li + li { border-top: 0; border-left: 1px solid var(--ink); }
   .parts p { margin-top: 10px; }
+  .hero .wrap { gap: 32px; }
+  .hero-visual { width: min(100%, 420px); justify-self: center; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 40px); }
@@ -213,6 +230,7 @@ textarea.input { min-height: 168px; resize: vertical; }
    everywhere else the finished layout is simply shown. */
 @media (prefers-reduced-motion: no-preference) {
   .stamp { animation: stamp .26s cubic-bezier(.3, 0, .2, 1) backwards; }
+  .rotating-words > [data-active="true"] { animation: word-in .45s cubic-bezier(.2, .7, .2, 1); }
 
   @supports (animation-timeline: view()) {
     /* Not on short screens, where the sheets could stay partly covered. */
@@ -247,5 +265,6 @@ textarea.input { min-height: 168px; resize: vertical; }
   *, ::before, ::after { transition: none !important; }
 }
 @keyframes separate { from { translate: var(--from); } }
+@keyframes word-in { from { opacity: 0; translate: 0 .35em; } }
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(1.7); } }

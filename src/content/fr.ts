@@ -34,6 +34,9 @@ export const fr: Content = {
   home: {
     hero: {
       title: "Créez votre propre agent IA",
+      titleLead: "Créez votre propre agent IA pour",
+      titleWords: ["vos courriels", "vos formulaires", "vos documents", "vos fichiers"],
+      titleFull: "Créez votre propre agent IA pour vos courriels, vos formulaires, vos documents et vos fichiers",
       intro: "Simplifiez les tâches répétitives dans votre équipe.",
       cta: "Parlons de votre projet",
     },

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ApprovalExample } from "@/components/ApprovalExample";
+import { HeroVisual } from "@/components/HeroVisual";
+import { RotatingTitle } from "@/components/RotatingTitle";
 import { getContent } from "@/content";
 import type { TextBlock } from "@/content/types";
 import { routes } from "@/lib/routes";
@@ -21,18 +23,23 @@ export function HomeView({ lang }: { lang: Lang }) {
       <section className="hero" id="agent">
         <div className="wrap">
           <div>
-            <h1>{hero.title}</h1>
+            <RotatingTitle lead={hero.titleLead} words={hero.titleWords} full={hero.titleFull} />
             <p className="lead">{hero.intro}</p>
             <Link className="button button-main" href={contactHref}>{hero.cta}</Link>
           </div>
-          <ApprovalExample copy={example} />
+          <HeroVisual />
         </div>
       </section>
 
       <section className="section control" id="controle">
         <div className="wrap">
-          <h2>{control.title}</h2>
-          <p className="lead">{control.intro}</p>
+          <div className="control-intro">
+            <div>
+              <h2>{control.title}</h2>
+              <p className="lead">{control.intro}</p>
+            </div>
+            <ApprovalExample copy={example} />
+          </div>
           <ol className="parts">
             {control.parts.map(({ title, text }) => (
               <li key={title}>

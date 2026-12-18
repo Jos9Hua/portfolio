@@ -21,7 +21,17 @@ export type Content = {
     switchLabel: string;
   };
   home: {
-    hero: { title: string; intro: string; cta: string };
+    hero: {
+      title: string;
+      /** Fixed start of the changing headline. */
+      titleLead: string;
+      /** Endings shown one at a time after titleLead. */
+      titleWords: string[];
+      /** The whole headline as one sentence, for screen readers and search engines. */
+      titleFull: string;
+      intro: string;
+      cta: string;
+    };
     example: {
       label: string;
       to: string;
